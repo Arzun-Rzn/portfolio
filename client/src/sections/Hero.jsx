@@ -48,7 +48,7 @@ function Hero() {
 
             <p>
               I'm a <strong>Frontend Developer & UI Engineer</strong>
-              with 2+ years of experience creating responsive,
+              &nbsp; with 2+ years of experience creating responsive,
               interactive and user-focused web applications.
             </p>
           </div>
