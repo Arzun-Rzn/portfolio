@@ -1,0 +1,110 @@
+
+/* =================================
+   FADE ANIMATIONS
+================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   FLOAT
+================================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* =================================
+   ROTATION
+================================= */
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =================================
+   ANIMATION UTILITIES
+================================= */
+
+.animate-fade {
+  animation: fadeIn 0.8s ease both;
+}
+
+.animate-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+.animate-down {
+  animation: fadeDown 0.8s ease both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-rotate {
+  animation: rotate 15s linear infinite;
+}
+
+/* =================================
+   HOVER EFFECTS
+================================= */
+
+.hover-lift {
+  transition: transform var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+.hover-accent {
+  transition: color var(--transition-normal);
+}
+
+.hover-accent:hover {
+  color: var(--color-accent);
+}
