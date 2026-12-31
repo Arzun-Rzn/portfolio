@@ -973,3 +973,34 @@
 .project-card-actions > svg {
   transition: transform 0.2s ease, color 0.2s ease;
 }
+
+.project-card {
+  position: relative;
+}
+
+.project-card-overlay-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.project-card-actions .project-github-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  color: #ddd;
+}
+
+.project-card-actions .project-github-link:hover {
+  color: var(--accent, #ff6538);
+}
+
+.project-card-clickable {
+  cursor: pointer;
+}

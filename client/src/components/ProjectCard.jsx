@@ -3,28 +3,17 @@ import { SiGithub } from "react-icons/si";
 
 function ProjectCard({ project }) {
   return (
-    <article
-      className={`project-card ${project.live ? "project-card-clickable" : ""}`}
-      onClick={() => {
-        if (project.live) {
-          window.open(project.live, "_blank", "noopener,noreferrer");
-        }
-      }}
-      onKeyDown={(event) => {
-        if (
-          project.live &&
-          (event.key === "Enter" || event.key === " ")
-        ) {
-          event.preventDefault();
-          window.open(project.live, "_blank", "noopener,noreferrer");
-        }
-      }}
-      role={project.live ? "link" : undefined}
-      tabIndex={project.live ? 0 : undefined}
-      aria-label={
-        project.live ? `Visit ${project.name} live website` : undefined
-      }
-    >
+    <article className="project-card">
+      {project.live && (
+        <a
+          className="project-card-overlay-link"
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${project.name} website`}
+        />
+      )}
+
       <div className="project-card-top">
         <span className="project-number">{project.number}</span>
         <span className="project-type">{project.type}</span>
@@ -44,7 +33,7 @@ function ProjectCard({ project }) {
 
       <div className="project-card-bottom">
         <span>
-          {project.live ? "VIEW LIVE PROJECT ↗" : "PROJECT / " + project.number}
+          {project.live ? "VIEW LIVE PROJECT ↗" : `PROJECT / ${project.number}`}
         </span>
 
         <div className="project-card-actions">
@@ -52,9 +41,9 @@ function ProjectCard({ project }) {
             <a
               href={project.github}
               target="_blank"
-              rel="noreferrer"
-              aria-label={`View ${project.name} source code on GitHub`}
-              onClick={(event) => event.stopPropagation()}
+              rel="noopener noreferrer"
+              aria-label={`View ${project.name} source code`}
+              className="project-github-link"
             >
               <SiGithub size={18} />
             </a>
